@@ -1,0 +1,364 @@
+/* VARIABLES */
+:root {
+    --color-bg: #f9f9f9;
+    --color-header: #1a1a1a;
+    --color-text: #333;
+    --color-primary: #0077ff;
+    --color-error: #d9534f;
+    --color-white: #ffffff;
+    --font-main: "Arial", sans-serif;
+    --radius: 10px;
+    --shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+section {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.section-divider {
+    border: none;
+    border-top: 2px solid #ddd;
+    margin: 40px auto;
+    width: 80%;
+}
+
+/* HEADER */
+header {
+    background: var(--color-header);
+    color: var(--color-white);
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+/* Contenedor interno */
+.header-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Logo e info */
+.brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.logo-img {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.brand .logo-text {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.brand .subtitle {
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+/* Menú */
+.nav {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.nav-list {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    padding: 0;
+}
+
+.nav a {
+    color: var(--color-white);
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    text-decoration: underline;
+}
+
+/* Botón hamburguesa oculto por defecto */
+.menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    color: var(--color-white);
+    cursor: pointer;
+}
+/* HERO */
+.section-hero {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.section-hero h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.section-hero p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    text-align: justify;
+}
+
+.section-hero a.btn {
+    margin-top: 20px;
+    display: inline-block;
+    text-decoration: none;
+    transition: 0.3s;
+    text-align: left;
+}
+
+.section-hero a.btn:hover {
+    opacity: 0.9;
+}
+
+/* FORM CLIMA */
+.search-form {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+}
+
+#searchCityInput {
+    padding: 12px;
+    border-radius: var(--radius);
+    border: 1px solid #ccc;
+    width: 300px;
+    font-size: 1rem;
+}
+
+/* BOTONES */
+.btn {
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: 12px 25px;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* AUTOCOMPLETE */
+.suggestions {
+    list-style: none;
+    background: var(--color-white);
+    border: 1px solid #ddd;
+    border-radius: var(--radius);
+    position: absolute;
+    top: 52px;
+    width: 300px;
+    max-height: 200px;
+    overflow-y: auto;
+    box-shadow: var(--shadow);
+    display: none;
+    z-index: 50;
+}
+
+.suggestions li {
+    padding: 10px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+}
+
+.suggestions li:hover {
+    background: #e9f1ff;
+}
+
+/* ERRORES */
+.api-error {
+    color: var(--color-error);
+    margin-top: 15px;
+    text-align: center;
+    min-height: 24px;
+}
+
+/* TARJETA CLIMA */
+.weather-card {
+    background: var(--color-white);
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.weather-card.hidden {
+    display: none;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.city-line h3 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.country {
+    font-weight: bold;
+    font-size: 1rem;
+    opacity: 0.7;
+}
+
+.icon-wrapper img {
+    width: 100px;
+}
+
+.temp {
+    font-size: 2.2rem;
+    margin: 10px 0;
+}
+
+.desc {
+    color: #666;
+    margin-bottom: 20px;
+    text-transform: capitalize;
+}
+
+.details {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.detail strong {
+    display: block;
+    font-size: 0.9rem;
+}
+
+.updated {
+    font-size: 0.85rem;
+    opacity: 0.6;
+}
+
+.placeholder-card {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* PRONÓSTICO */
+.forecast-grid {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+}
+
+.forecast-day {
+    background: var(--color-white);
+    padding: 15px;
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.forecast-day img {
+    width: 70px;
+}
+
+.forecast-temp {
+    font-size: 1.2rem;
+    margin-top: 5px;
+}
+
+.forecast-date {
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+/* CONTACTO */
+.section-contacto {
+    padding: 60px 20px;
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--color-white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.section-contacto .form-row {
+    display: flex;
+    flex-direction: column;
+}
+
+.section-contacto input,
+.section-contacto textarea,
+.section-contacto select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: var(--radius);
+    font-size: 1rem;
+}
+
+.section-contacto button {
+    width: fit-content;
+    align-self: center;
+}
+
+/* FOOTER */
+footer {
+    background: var(--color-header); 
+    color: var(--color-white);
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+/* MEDIA QUERIES */
+@media (max-width: 600px) {
+    .section-hero {
+        text-align: center;
+    }
+    
+    .search-form {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #searchCityInput, .btn {
+        width: 100%;
+    }
+}

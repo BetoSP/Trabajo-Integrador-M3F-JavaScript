@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Clima en tu Ciudad — TP Final</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <img src="img/logo.png" alt="ClimaApp Logo" class="logo-img" >
+                <div class="logo-text">ClimaApp</div>
+                <div class="subtitle">TPF JavaScript M3F · Alberto Sánchez</div>
+            </div>
+
+            <button id="menuToggle" class="menu-toggle" aria-label="Mostrar menú">☰</button>
+
+            <nav id="navMenu" class="nav">
+                <ul class="nav-list">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#clima">Clima</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section id="inicio" class="section section-hero">
+            <div class="container hero-inner">
+                <h1>¿Vas a salir, vas a viajar o simplente necesitas saber cómo está el clima?</h1>
+                <p>No lo hagas antes de saber como esta el clima.</p>
+                <p>Consultá el de cualquier ciudad del mundo de forma rápida, sencilla y confiable.</p>
+                <p>Acá podés chequear en un toque el clima de cualquier ciudad del mundo. Solo escribí el nombre 
+                   del lugar y vas a ver al instante la temperatura, la humedad, el viento y una descripción bien 
+                   clara del estado del tiempo. Toda la info viene actualizada en tiempo real desde OpenWeather, 
+                   así que podés confiar para planear el día, una escapada o simplemente decidir qué ponerte. </p>
+                
+                <a href="#clima" class="btn btn-primary">Clima</a>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- SECCIÓN CLIMA -->
+        <section id="clima" class="section section-clima">
+            <div class="container clima-inner">
+                <h2>Clima actual</h2>
+                <p class="muted">Buscá por ciudad (ejemplo: <em>Buenos Aires</em>, <em>Madrid</em>, <em>Tokio</em>).</p>
+
+        <!-- BUSCADOR -->
+                <form id="weatherForm" class="search-form" aria-label="Buscar clima por ciudad">
+                    <label for="searchCityInput" class="visually-hidden">Ciudad</label>
+                    <input id="searchCityInput" name="city" type="text" placeholder="Ingresá una ciudad (ej: Buenos Aires)" autocomplete="off" required>
+                    <button id="buscarClima" class="btn btn-primary" type="submit">Buscar</button>
+                    <ul id="suggestionsList" class="suggestions"></ul>
+                </form>
+
+        <!-- PLACEHOLDER CARD -->
+                <div id="weatherPlaceholder" class="weather-card placeholder-card">
+                    <div class="card-top">
+                        <div class="city-line">
+                            <h3>Ciudad</h3>
+                            <span class="country">País</span>
+                        </div>
+                        <div class="icon-wrapper">
+                            <img src="https://openweathermap.org/img/wn/01d@2x.png" alt="Ícono placeholder">
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <p class="temp">-- °C</p>
+                        <p class="desc">Descripción</p>
+
+                        <div class="details">
+                            <div class="detail">
+                                <strong>Humedad</strong>
+                                <span>-- %</span>
+                            </div>
+                            <div class="detail">
+                                <strong>Viento</strong>
+                                <span>-- m/s</span>
+                            </div>
+                            <div class="detail">
+                                <strong>Mín / Máx</strong>
+                                <span>-- / --</span>
+                            </div>
+                        </div>
+
+                        <p class="updated muted">Última actualización: --</p>
+                    </div>
+                </div>
+
+        <!-- ERRORES / MENSAJES -->
+                <div id="apiError" class="api-error" role="status" aria-live="polite"></div>
+
+        <!-- TARJETA CLIMA REAL -->
+                <div id="weatherCard" class="weather-card hidden" aria-live="polite">
+                    <div class="card-top">
+                        <div class="city-line">
+                            <h3 id="weatherCity">Ciudad</h3>
+                            <span id="weatherCountry" class="country"></span>
+                        </div>
+                        <div id="weatherIconWrapper" class="icon-wrapper">
+                            <img id="weatherIcon" src="" alt="" />
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <p id="weatherTemp" class="temp">-- °C</p>
+                        <p id="weatherDesc" class="desc">Descripción</p>
+
+                        <div class="details">
+                            <div class="detail">
+                                <strong>Humedad</strong>
+                                <span id="weatherHumidity">-- %</span>
+                            </div>
+                            <div class="detail">
+                                <strong>Viento</strong>
+                                <span id="weatherWind">-- m/s</span>
+                            </div>
+                            <div class="detail">
+                                <strong>Mín / Máx</strong>
+                                <span id="weatherMinMax">-- / --</span>
+                            </div>
+                        </div>
+
+                        <p id="weatherUpdated" class="updated muted">Última actualización: --</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider">       
+
+        <!-- PRONÓSTICO 5 DÍAS -->
+        <section id="pronostico" class="section section-pronostico">
+            <div class="container pronostico-inner">
+                <h2>Pronóstico extendido de los próximos 5 días</h2>
+                <div id="forecastContainer" class="forecast-grid"></div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- FORMULARIO CONTACTO -->
+        <section id="contacto" class="section section-contacto">
+            <div class="container contacto-inner">
+                <h2>Contacto</h2>
+                <p class="muted">Completá el formulario para enviar una consulta.</p>
+
+                <form id="contactForm" novalidate>
+                    <div class="form-row">
+                        <label for="nombre">Nombre completo</label>
+                        <input id="nombre" name="nombre" type="text" placeholder="Tu nombre">
+                        <div id="errorNombre" class="field-error" aria-live="polite"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="email">Correo electrónico</label>
+                        <input id="email" name="email" type="email" placeholder="usuario@dominio.com">
+                        <div id="errorEmail" class="field-error" aria-live="polite"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="asunto">Asunto</label>
+                        <select id="asunto" name="asunto">
+                            <option value="">Seleccioná un asunto</option>
+                            <option value="consulta">Consulta</option>
+                            <option value="sugerencia">Sugerencia</option>
+                            <option value="problema">Reportar problema</option>
+                        </select>
+                        <div id="errorAsunto" class="field-error" aria-live="polite"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribí tu mensaje..."></textarea>
+                        <div id="errorMensaje" class="field-error" aria-live="polite"></div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                        <div id="successMessage" class="success-msg" role="status" aria-live="polite"></div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <small>&copy; 2025 Alberto Sánchez — Trabajo Final JS - M3F</small>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="script.js"></script>
+</body>
+</html>
